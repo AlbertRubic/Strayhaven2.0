@@ -1,0 +1,48 @@
+
+login 
+email: devneirs@gmail.com
+password:strayhaven
+
+On Ultrasonic resistor the blue one is 10kΩ the brown is 20kΩ
+
+
+🧩 PIN CONNECTIONS
+Part	                          ESP32 Pin	             Other Pin	                           Description
+
+Dog Ultrasonic Sensor	           13	                     TRIG_DOG	                         Send trigger pulse
+	                           12	                     ECHO_DOG	                         Receive echo pulse
+	                           5V	                        VCC	                         Power
+	                           GND	                        GND	                         Ground
+
+Cat Ultrasonic Sensor	           27	                     TRIG_CAT	                         Send trigger pulse
+	                           26	                      ECHO_CAT	                          Receive echo pulse
+	                           5V	                        VCC					Power
+			 	   GND				GND					Ground
+
+Dog LED	                       	   25	              		 Anode (+)		 	Use 220Ω resistor from this pin to LED anode; cathode to GND
+
+Dog Buzzer			   33	                         +				Connect + to 33, - to GND
+
+Cat LED				    14				Anode (+)			Use 220Ω resistor from this pin to LED anode; cathode to GND
+
+Cat Buzzer			  32				+				Connect + to 32, - to GND
+
+ESP32 Ground			GND				All components GND		Common ground is very important
+
+
+
+
+        +------------------+
+        |     ESP32        |
+        |------------------|
+        | D13 -> TRIG_DOG  |
+        | D12 <- ECHO_DOG  |
+        | D27 -> TRIG_CAT  |
+        | D26 <- ECHO_CAT  |
+        | D25 -> LED_DOG (+)----[220Ω]----|>|---- GND
+        | D33 -> BUZZER_DOG (+)-----------(+) Buzzer (-) -> GND
+        | D14 -> LED_CAT (+)----[220Ω]----|>|---- GND
+        | D32 -> BUZZER_CAT (+)-----------(+) Buzzer (-) -> GND
+        | 5V -> both Ultrasonic VCC
+        | GND -> all grounds connected
+        +------------------+
